@@ -1,0 +1,29 @@
+proxies:
+  - name: "SG-直连"
+    type: vless
+    server: 172.241.7.165
+    port: 25198
+    uuid: 5fe65706-0767-4414-a442-be0eef54f6b1
+    network: tcp
+    tls: true
+    udp: true
+    servername: www.apple.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: Um4StayELsGNXMOCXs4Bb6_E4ZL1GwZU50GALU6fwC4
+      short-id: a1b2c3d4e5f60718
+
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies: ["SG-直连", DIRECT]
+  - name: "自动选择"
+    type: url-test
+    url: http://cp.cloudflare.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies: ["SG-直连"]
+
+rules:
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择
